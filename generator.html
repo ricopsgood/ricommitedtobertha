@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Generator Link Tamu</title>
+<style>body{font:16px system-ui;max-width:640px;margin:24px auto;padding:0 16px}input,textarea{width:100%;box-sizing:border-box;padding:10px;margin:6px 0 14px;font:inherit}</style></head>
+<body>
+<label>URL undangan <input id="base" placeholder="https://domainmu.com/"></label>
+<label>Daftar tamu (satu nama per baris) <textarea id="names" rows="8"></textarea></label>
+<label>Hasil <textarea id="out" rows="10" readonly></textarea></label>
+<script>
+const $ = (id) => document.getElementById(id);
+const update = () => {
+  const base = $("base").value.trim();
+  $("out").value = $("names").value.split("\n").map((n) => n.trim()).filter(Boolean)
+    .map((n) => `${n}: ${base}?${new URLSearchParams({ to: n })}`).join("\n");
+};
+$("base").oninput = $("names").oninput = update;
+</script>
+</body>
+</html>
